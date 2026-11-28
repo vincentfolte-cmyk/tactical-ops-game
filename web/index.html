@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TACTICAL OPS – Browser Build</title><link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js"}}</script></head>
+<body>
+<div id="loginGate" class="gate"><div class="auth">
+<div class="eyebrow">ONLINE TACTICAL COMBAT</div><h1>TACTICAL <span>OPS</span></h1>
+<p>Browser-Spieltest · Konto optional im lokalen Demo-Modus</p>
+<div class="authgrid">
+<section><h3>Registrieren</h3><input id="regEmail" placeholder="E-Mail" type="email"><input id="regPass" placeholder="Passwort (mind. 10 Zeichen)" type="password"><button id="registerBtn">Bestätigungscode senden</button><input id="code" placeholder="6-stelliger Code"><input id="username" placeholder="Spielername"><button id="verifyBtn">Bestätigen & starten</button></section>
+<section><h3>Anmelden</h3><input id="loginEmail" placeholder="E-Mail" type="email"><input id="loginPass" placeholder="Passwort" type="password"><button id="loginBtn">Anmelden</button><button id="guestBtn" class="secondary">Ohne Konto testen</button></section></div>
+<div id="authMessage"></div><small>Für echte E-Mails und Online-Speicherung muss das Backend auf einem Server mit SMTP eingerichtet sein. Der Gastmodus speichert lokal im Browser.</small></div></div>
+<div id="gameUI" class="hidden">
+<header><div class="brand">TACTICAL <b>OPS</b></div><div class="topstats"><span>SEKTOR <b>DESERT BASE</b></span><span>ZEIT <b id="timer">10:00</b></span><span>LEVEL <b id="level">1</b></span></div><button id="pauseBtn">PAUSE [ESC]</button></header>
+<div id="hud"><div class="leftHud"><div class="hudbox">VITALS <strong id="health">100</strong><div class="meter"><i id="healthbar"></i></div></div><div class="hudbox">SYRINGES <strong id="syringes">5</strong></div><div class="hudbox">LIVES <strong id="lives">5</strong></div></div>
+<div class="centerHud"><div id="objective">SICHERE DIE PUNKTE A · B · C</div><div id="captureText"></div></div>
+<div class="rightHud"><div class="hudbox"><strong id="weaponName">M4A1</strong><div class="ammo"><b id="ammo">30</b> <span id="reserve">/ 120</span></div><small>R NACHLADEN · H HEILEN</small></div></div></div>
+<div id="crosshair"><i></i><b></b></div><div id="toast"></div>
+<div id="hitflash"></div><div id="death" class="hidden"><h1>DU BIST AUSGESCHALTET</h1><p id="respawnText">Respawn in 10</p></div>
+<div id="pause" class="hidden"><h1>PAUSE</h1><p>ESC zum Fortsetzen</p><button id="resumeBtn">WEITER</button></div>
+<div id="help">WASD Bewegen · SHIFT Sprint · SPACE Springen · Maus Zielen · Linksklick Feuern · R Nachladen · H Spritze · E Punkt sichern · 1/2/3 Waffe</div>
+</div>
+<script type="module" src="game.js"></script></body></html>
