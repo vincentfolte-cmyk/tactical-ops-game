@@ -92,7 +92,7 @@ function buildPlayer(){
  scene.add(player);player.position.set(0,0,42);
  // Detailed M4-style first-person weapon assembly, built from separate receiver, handguard, stock and fittings.
  weaponGroup=new THREE.Group();
- const wmat=material(0x252a28,.42),edge=material(0x414640,.55),black=material(0x141817,.38),glass=material(0x243b3a,.2);
+ const wmat=material(0x252a28,.42),edge=material(0x414640,.55),black=material(0x141817,.38),weaponGlass=material(0x243b3a,.2);
  addPart(weaponGroup,new THREE.BoxGeometry(.19,.17,.66),wmat,.34,-.29,-.62);
  addPart(weaponGroup,new THREE.BoxGeometry(.16,.13,.48),edge,.34,-.285,-1.08);
  addPart(weaponGroup,new THREE.BoxGeometry(.13,.19,.27),wmat,.34,-.29,-.27);
@@ -107,7 +107,7 @@ function buildPlayer(){
  // optic, mount, front sight, magazine and trigger guard
  addPart(weaponGroup,new THREE.BoxGeometry(.13,.055,.22),black,.34,-.175,-.64);
  addPart(weaponGroup,new THREE.CylinderGeometry(.065,.065,.22,16),wmat,.34,-.095,-.66,Math.PI/2);
- addPart(weaponGroup,new THREE.CylinderGeometry(.048,.048,.025,16),glass,.34,-.095,-.78,Math.PI/2);
+ addPart(weaponGroup,new THREE.CylinderGeometry(.048,.048,.025,16),weaponGlass,.34,-.095,-.78,Math.PI/2);
  addPart(weaponGroup,new THREE.BoxGeometry(.045,.15,.045),black,.34,-.16,-1.55);
  addPart(weaponGroup,new THREE.BoxGeometry(.13,.32,.17),wmat,.34,-.51,-.53,-.13);
  addPart(weaponGroup,new THREE.BoxGeometry(.18,.045,.18),edge,.34,-.67,-.5);
