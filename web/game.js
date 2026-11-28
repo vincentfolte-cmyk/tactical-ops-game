@@ -7,7 +7,7 @@ const material=(color,rough=.9)=>new THREE.MeshStandardMaterial({color,roughness
 function box(x,y,z,sx,sy,sz,color){let m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),material(color));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m}
 function init(){
  scene=new THREE.Scene();scene.background=new THREE.Color(0xb7a17e);scene.fog=new THREE.Fog(0xb7a17e,45,190);
- camera=new THREE.PerspectiveCamera(66,innerWidth/innerHeight,.1,350);
+ camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.1,350);
  renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;document.body.appendChild(renderer.domElement);
  scene.add(new THREE.HemisphereLight(0xdce5ee,0x806344,2));let sun=new THREE.DirectionalLight(0xffe0b0,2.2);sun.position.set(-35,60,30);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);scene.add(sun);
  clock=new THREE.Clock();buildWorld();buildPlayer();spawnBots();window.addEventListener('resize',resize);document.addEventListener('pointerlockchange',()=>locked=document.pointerLockElement===renderer.domElement);
