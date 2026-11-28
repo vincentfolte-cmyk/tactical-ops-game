@@ -45,38 +45,50 @@ function addPart(parent,geometry,mat,x,y,z,rx=0,ry=0,rz=0){const m=new THREE.Mes
 function buildPlayer(){
  player=new THREE.Group();
  const playerVisual=new THREE.Group();playerVisual.position.x=0;player.add(playerVisual);
- const cloth=material(0x8b8064),darkCloth=material(0x5d5948),web=material(0x383a34),armor=material(0x4b4b40),metal=material(0x252a29,.48),rubber=material(0x242622),skin=material(0x252724);
- // torso, covered neck and head
- addPart(playerVisual,new THREE.CapsuleGeometry(.39,.78,7,12),cloth,0,1.12,0);
- addPart(playerVisual,new THREE.CylinderGeometry(.15,.17,.22,12),darkCloth,0,1.67,0);
- addPart(playerVisual,new THREE.SphereGeometry(.265,18,14),skin,0,1.91,0);
- // balaclava and helmet
- addPart(playerVisual,new THREE.SphereGeometry(.27,18,14),darkCloth,0,1.91,.015);
- addPart(playerVisual,new THREE.SphereGeometry(.30,18,12,0,Math.PI*2,0,Math.PI*.56),cloth,0,2.04,0);
- addPart(playerVisual,new THREE.BoxGeometry(.48,.12,.43),web,0,2.13,-.015);
- addPart(playerVisual,new THREE.BoxGeometry(.55,.08,.48),darkCloth,0,2.08,-.015);
- // goggles across the face
- addPart(playerVisual,new THREE.BoxGeometry(.39,.105,.055),metal,0,1.97,-.238);
- for(const x of [-.105,.105])addPart(playerVisual,new THREE.BoxGeometry(.16,.075,.035),material(0x263b3b,.25),x,1.97,-.27);
- addPart(playerVisual,new THREE.BoxGeometry(.19,.16,.07),darkCloth,0,1.79,-.23);
- // plate carrier and chest panels
- addPart(playerVisual,new THREE.BoxGeometry(.78,.66,.42),armor,0,1.22,-.045);
- addPart(playerVisual,new THREE.BoxGeometry(.59,.43,.045),darkCloth,0,1.28,-.275);
- for(let i=0;i<3;i++){addPart(playerVisual,new THREE.BoxGeometry(.14,.23,.12),web,-.22+i*.22,1.15,-.34);addPart(playerVisual,new THREE.BoxGeometry(.12,.06,.025),metal,-.22+i*.22,1.28,-.405)}
- // shoulder straps, radio, utility pouches and backpack
- for(const x of [-.28,.28])addPart(playerVisual,new THREE.BoxGeometry(.13,.56,.14),darkCloth,x,1.42,-.08,0,0,x<0?-.12:.12);
- addPart(playerVisual,new THREE.BoxGeometry(.24,.34,.16),web,-.48,1.42,.02);
- addPart(playerVisual,new THREE.BoxGeometry(.27,.58,.25),darkCloth,0,1.2,.31);
- addPart(playerVisual,new THREE.BoxGeometry(.3,.18,.1),web,0,.91,.31);
- for(const x of [-.32,.32])addPart(playerVisual,new THREE.BoxGeometry(.2,.25,.19),darkCloth,x,.98,-.02);
- // arms, gloves, trousers, knee pads and boots
- for(const x of [-1,1]){
-  addPart(playerVisual,new THREE.CapsuleGeometry(.13,.48,5,9),cloth,x*.51,1.23,-.01,0,0,x*.12);
-  addPart(playerVisual,new THREE.BoxGeometry(.22,.19,.2),darkCloth,x*.57,.91,-.02);
-  addPart(playerVisual,new THREE.CapsuleGeometry(.16,.58,5,9),cloth,x*.2,.48,0);
-  addPart(playerVisual,new THREE.BoxGeometry(.24,.17,.12),armor,x*.2,.46,-.105);
-  addPart(playerVisual,new THREE.BoxGeometry(.25,.16,.39),rubber,x*.2,.12,-.055);
+ const cloth=material(0x887b5e),clothLight=material(0x9a8b69),darkCloth=material(0x4c4a3e),web=material(0x353a32),armor=material(0x484b40),metal=material(0x252a29,.48),rubber=material(0x242622),glass=material(0x263b3b,.22);
+ const ellipsoid=(parent,x,y,z,sx,sy,sz,mat)=>{let m=addPart(parent,new THREE.SphereGeometry(1,18,14),mat,x,y,z);m.scale.set(sx,sy,sz);return m};
+ // Natural human proportions with layered uniform and tactical equipment
+ addPart(playerVisual,new THREE.CapsuleGeometry(.29,.66,8,16),cloth,0,1.12,0);
+ ellipsoid(playerVisual,0,1.48,0,.37,.27,.23,cloth);
+ addPart(playerVisual,new THREE.CylinderGeometry(.115,.14,.18,16),darkCloth,0,1.69,0);
+ // Fully covered head, balaclava, helmet and goggles
+ ellipsoid(playerVisual,0,1.91,-.015,.205,.27,.19,darkCloth);
+ ellipsoid(playerVisual,0,1.79,-.105,.18,.105,.115,cloth);
+ ellipsoid(playerVisual,0,2.105,.005,.255,.17,.225,clothLight);
+ addPart(playerVisual,new THREE.BoxGeometry(.52,.045,.42),web,0,2.045,-.005);
+ addPart(playerVisual,new THREE.BoxGeometry(.42,.095,.045),metal,0,1.99,-.181);
+ for(const x of [-.105,.105]){ellipsoid(playerVisual,x,1.99,-.205,.09,.052,.025,glass);addPart(playerVisual,new THREE.BoxGeometry(.018,.11,.025),metal,x,1.99,-.2)}
+ addPart(playerVisual,new THREE.BoxGeometry(.12,.08,.08),darkCloth,0,1.86,-.18);
+ // Contoured plate carrier, straps, magazine pouches and webbing
+ ellipsoid(playerVisual,0,1.27,-.015,.355,.39,.245,armor);
+ addPart(playerVisual,new THREE.BoxGeometry(.48,.39,.055),darkCloth,0,1.29,-.238);
+ for(let i=0;i<3;i++){let x=-.17+i*.17;addPart(playerVisual,new THREE.BoxGeometry(.125,.22,.11),web,x,1.13,-.31);addPart(playerVisual,new THREE.BoxGeometry(.1,.045,.018),metal,x,1.25,-.371)}
+ for(const x of [-.27,.27]){addPart(playerVisual,new THREE.BoxGeometry(.105,.5,.12),darkCloth,x,1.48,-.075,0,0,x<0?-.12:.12);ellipsoid(playerVisual,x,1.53,-.01,.14,.15,.14,cloth)}
+ // Backpack, radio, belt and side pouches
+ addPart(playerVisual,new THREE.BoxGeometry(.39,.55,.2),darkCloth,0,1.28,.235);
+ addPart(playerVisual,new THREE.BoxGeometry(.32,.16,.22),web,0,1.04,.245);
+ addPart(playerVisual,new THREE.BoxGeometry(.13,.25,.09),web,-.39,1.43,.04);
+ addPart(playerVisual,new THREE.BoxGeometry(.08,.14,.035),metal,-.39,1.47,-.012);
+ addPart(playerVisual,new THREE.BoxGeometry(.59,.13,.31),web,0,.88,0);
+ // Arms with visible shoulder, elbow and gloved hand shapes, posed around rifle
+ for(const side of [-1,1]){
+  addPart(playerVisual,new THREE.CapsuleGeometry(.115,.34,6,12),cloth,side*.405,1.34,-.045,0,0,-side*.28);
+  ellipsoid(playerVisual,side*.49,1.16,-.13,.13,.13,.13,darkCloth);
+  addPart(playerVisual,new THREE.CapsuleGeometry(.105,.34,6,12),cloth,side*.405,1.03,-.28,-.48,0,-side*.1);
+  ellipsoid(playerVisual,side*.37,.84,-.43,.105,.09,.12,rubber);
+  addPart(playerVisual,new THREE.BoxGeometry(.18,.12,.19),rubber,side*.37,.83,-.47);
+  addPart(playerVisual,new THREE.BoxGeometry(.16,.19,.13),web,side*.34,.83,.005);
  }
+ // Separate trouser legs, knee pads, lower legs and boots
+ for(const side of [-1,1]){
+  addPart(playerVisual,new THREE.CapsuleGeometry(.155,.39,7,12),cloth,side*.19,.57,.015,0,0,-side*.035);
+  ellipsoid(playerVisual,side*.19,.34,-.015,.16,.16,.16,darkCloth);
+  addPart(playerVisual,new THREE.BoxGeometry(.22,.22,.09),armor,side*.19,.34,-.13);
+  addPart(playerVisual,new THREE.CapsuleGeometry(.125,.34,7,12),cloth,side*.19,.17,.015);
+  addPart(playerVisual,new THREE.BoxGeometry(.23,.13,.38),rubber,side*.19,.075,-.075);
+  addPart(playerVisual,new THREE.BoxGeometry(.235,.035,.39),metal,side*.19,.025,-.075);
+ }
+ for(const side of [-1,1]){addPart(playerVisual,new THREE.BoxGeometry(.055,.11,.025),web,side*.34,1.55,-.16);addPart(playerVisual,new THREE.BoxGeometry(.075,.055,.025),metal,side*.34,1.57,-.18)}
  scene.add(player);player.position.set(0,0,42);
  // Detailed M4-style first-person weapon assembly, built from separate receiver, handguard, stock and fittings.
  weaponGroup=new THREE.Group();
