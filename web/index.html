@@ -1,28 +1,28 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TACTICAL OPS – Browser Build</title><link rel="stylesheet" href="style.css?v=lobby-20261128">
+<title>TACTICAL OPS – Browser Build</title><link rel="stylesheet" href="style.css?v=lobby-fullscreen-20261128">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js"}}</script></head>
 <body>
-<div id="lobbyGate" class="gate"><div class="lobby">
-<div class="eyebrow">ONLINE TACTICAL COMBAT</div>
-<h1>TACTICAL <span>OPS</span></h1>
-<p class="lobbyLead">EINSATZLOBBY</p>
-<div class="lobbyStatus"><span class="statusDot"></span> TRAINING · BEREIT</div>
-<div class="lobbyGrid">
-<div class="lobbyTile"><small>KARTE</small><strong>DESERT BASE</strong><span>Militärischer Außenposten</span></div>
-<div class="lobbyTile"><small>SPIELMODUS</small><strong>DOMINATION</strong><span>Kontrollpunkte A · B · C</span></div>
-<div class="lobbyTile"><small>SPIELER</small><strong>1 / 16</strong><span>Einzelspieler-Test mit Bots</span></div>
+<div id="lobbyGate" class="gate">
+  <div class="lobby">
+    <div class="lobbyBrand"><div class="eyebrow">ONLINE TACTICAL COMBAT</div><h1>TACTICAL <span>OPS</span></h1><p class="lobbyLead">EINSATZLOBBY</p></div>
+    <div class="lobbyStatus"><span class="statusDot"></span> TRAINING · BEREIT</div>
+    <details class="accountDetails"><summary>KONTO ANMELDEN</summary>
+      <div class="authgrid">
+        <section><h3>Registrieren</h3><input id="regEmail" placeholder="E-Mail" type="email"><input id="regPass" placeholder="Passwort (mind. 10 Zeichen)" type="password"><button id="registerBtn">Bestätigungscode senden</button><input id="code" placeholder="6-stelliger Code"><input id="username" placeholder="Spielername"><button id="verifyBtn">Bestätigen</button></section>
+        <section><h3>Anmelden</h3><input id="loginEmail" placeholder="E-Mail" type="email"><input id="loginPass" placeholder="Passwort" type="password"><button id="loginBtn">Anmelden</button></section>
+      </div>
+    </details>
+    <div class="lobbyCenter">
+      <section class="teamPanel"><small>TEAMGRÖSSE</small><strong>8 <i>VS</i> 8</strong><span>16 SPIELER · MIT BOTS AUFFÜLLEN</span></section>
+      <section class="skinPanel"><div class="skinFigure"><div class="skinHelmet"></div><div class="skinHead"></div><div class="skinBody"></div><div class="skinArm left"></div><div class="skinArm right"></div><div class="skinLeg left"></div><div class="skinLeg right"></div></div><div class="skinInfo"><small>AUSGEWÄHLTER OPERATOR</small><strong>DESERT ASSAULT</strong><span>WÜSTENTARNUNG · TAKTISCHE AUSRÜSTUNG</span></div></section>
+      <section class="missionPanel"><small>EINSATZ</small><strong>DESERT BASE</strong><span>DOMINATION · KONTROLLPUNKTE A / B / C</span></section>
+    </div>
+    <div class="lobbyBottom"><button id="startGameBtn" class="startMission">EINSATZ STARTEN <span>▶</span></button><div id="lobbyPlayer" class="lobbyPlayer">Du spielst als Gast. Ein Konto ist optional.</div></div>
+    <div id="authMessage"></div>
+    <div class="lobbyFooter">SPIELTEST · KONTO OPTIONAL · TACTICAL OPS</div>
+  </div>
 </div>
-<button id="startGameBtn" class="startMission">EINSATZ STARTEN</button>
-<div id="lobbyPlayer" class="lobbyPlayer">Du spielst als Gast. Ein Konto ist optional.</div>
-<details class="accountDetails"><summary>Konto anmelden oder neues Konto erstellen</summary>
-<div class="authgrid">
-<section><h3>Registrieren</h3><input id="regEmail" placeholder="E-Mail" type="email"><input id="regPass" placeholder="Passwort (mind. 10 Zeichen)" type="password"><button id="registerBtn">Bestätigungscode senden</button><input id="code" placeholder="6-stelliger Code"><input id="username" placeholder="Spielername"><button id="verifyBtn">Bestätigen</button></section>
-<section><h3>Anmelden</h3><input id="loginEmail" placeholder="E-Mail" type="email"><input id="loginPass" placeholder="Passwort" type="password"><button id="loginBtn">Anmelden</button></section>
-</div></details>
-<div id="authMessage"></div>
-<small>Der Spieltest kann ohne Konto gestartet werden. Konten und E-Mail-Bestätigung sind derzeit noch in Einrichtung.</small>
-</div></div>
 <div id="gameUI" class="hidden">
 <header><div class="brand">TACTICAL <b>OPS</b></div><div class="topstats"><span>SEKTOR <b>DESERT BASE</b></span><span>ZEIT <b id="timer">10:00</b></span><span>LEVEL <b id="level">1</b></span></div><button id="pauseBtn">PAUSE [ESC]</button></header>
 <div id="hud"><div class="leftHud"><div class="hudbox">VITALS <strong id="health">100</strong><div class="meter"><i id="healthbar"></i></div></div><div class="hudbox">SYRINGES <strong id="syringes">5</strong></div><div class="hudbox">LIVES <strong id="lives">5</strong></div></div>
@@ -33,4 +33,4 @@
 <div id="pause" class="hidden"><h1>PAUSE</h1><p>ESC zum Fortsetzen</p><button id="resumeBtn">WEITER</button></div>
 <div id="help">WASD Bewegen · SHIFT Sprint · SPACE Springen · Maus Zielen · Linksklick Feuern · R Nachladen · H Spritze · E Punkt sichern · 1/2/3 Waffe</div>
 </div>
-<script type="module" src="game.js?v=lobby-20261128"></script></body></html>
+<script type="module" src="game.js?v=lobby-fullscreen-20261128"></script></body></html>
