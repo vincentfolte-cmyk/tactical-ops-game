@@ -20,3 +20,74 @@
 #authMessage{min-height:22px;color:#e8bd78;margin:10px 0;font-size:12px}
 .lobby>small{display:block;color:#9ba39e;line-height:1.5;margin-top:8px}
 @media(max-width:600px){.lobbyGrid{grid-template-columns:1fr;gap:7px}.lobbyTile{min-height:auto;padding:11px}.lobby{padding:18px}.lobby h1{letter-spacing:3px}.accountDetails .authgrid{grid-template-columns:1fr}}
+
+
+/* Full-screen staging lobby v2 */
+#lobbyGate.gate{padding:0;display:block;overflow:hidden;background:radial-gradient(ellipse at 58% 46%,#4a493c 0%,#242a27 38%,#101516 82%);z-index:30}
+#lobbyGate .lobby{position:relative;width:100vw;height:100dvh;max-height:none;max-width:none;overflow:hidden;border:0;padding:0;background:linear-gradient(90deg,#0d1212eF 0%,#171d1bd9 42%,#11161588 100%);box-shadow:none;text-align:left}
+#lobbyGate .lobby:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 90px,#ffffff05 91px 92px),linear-gradient(0deg,#080b0bcc,transparent 35%,#080b0b55);pointer-events:none}
+#lobbyGate .lobbyBrand{position:absolute;top:5%;left:5%;z-index:2}
+#lobbyGate .lobby h1{font-size:clamp(34px,4vw,62px);letter-spacing:6px;margin:8px 0}
+#lobbyGate .lobbyLead{letter-spacing:5px;margin:0;color:#d0ad78}
+#lobbyGate .lobbyStatus{position:absolute;top:7%;left:50%;transform:translateX(-50%);margin:0;white-space:nowrap;z-index:2}
+#lobbyGate .accountDetails{position:absolute;right:4%;top:5%;z-index:5;margin:0;padding:0;border:0;max-width:440px;text-align:right}
+#lobbyGate .accountDetails summary{list-style:none;border:1px solid #9a8b6b;background:#141a19e8;color:#f0d7a8;padding:13px 18px;font-weight:bold;letter-spacing:1.5px}
+#lobbyGate .accountDetails summary::-webkit-details-marker{display:none}
+#lobbyGate .accountDetails[open]{background:#171e1df2;border:1px solid #746b55;padding:12px;width:min(440px,92vw);text-align:left}
+#lobbyGate .accountDetails[open] summary{text-align:center}
+#lobbyGate .accountDetails .authgrid{grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+#lobbyGate .accountDetails h3{font-size:13px}
+#lobbyGate .accountDetails input{width:100%;min-width:0;padding:9px;font-size:12px}
+#lobbyGate .accountDetails button{padding:9px;font-size:11px}
+#lobbyGate .lobbyCenter{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);width:min(980px,90vw);display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:center;gap:24px;z-index:2}
+#lobbyGate .teamPanel,#lobbyGate .missionPanel{background:#101615d9;border:1px solid #746b55;padding:24px 18px;display:flex;flex-direction:column;gap:10px;text-align:center;box-shadow:0 12px 40px #0007}
+#lobbyGate .teamPanel small,#lobbyGate .missionPanel small,#lobbyGate .skinInfo small{font-size:11px;letter-spacing:2px;color:#c3a475}
+#lobbyGate .teamPanel strong{font-size:clamp(30px,4vw,48px);color:#f2e7d0;white-space:nowrap}
+#lobbyGate .teamPanel strong i{font-size:15px;font-style:normal;color:#b38a54;margin:0 8px}
+#lobbyGate .teamPanel span,#lobbyGate .missionPanel span,#lobbyGate .skinInfo span{font-size:10px;letter-spacing:1px;color:#aeb5ac;line-height:1.5}
+#lobbyGate .missionPanel strong{font-size:21px;color:#f0d7a8;letter-spacing:1px}
+#lobbyGate .skinPanel{min-height:360px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;position:relative;padding:15px;background:linear-gradient(180deg,#ffffff08,#090d0dd9);border:1px solid #746b55;box-shadow:0 18px 55px #0009}
+#lobbyGate .skinFigure{position:relative;width:210px;height:285px;filter:drop-shadow(0 10px 12px #000b)}
+#lobbyGate .skinHelmet{position:absolute;top:10px;left:67px;width:78px;height:55px;border-radius:48% 48% 24% 24%;background:linear-gradient(135deg,#a3946b,#4e513e 65%,#282d27);border:5px solid #33382e}
+#lobbyGate .skinHead{position:absolute;top:53px;left:83px;width:48px;height:54px;border-radius:40%;background:#34382f;border:4px solid #202521}
+#lobbyGate .skinBody{position:absolute;top:99px;left:43px;width:128px;height:122px;border-radius:28px 28px 12px 12px;background:linear-gradient(90deg,#4c503d,#91815c 48%,#424738);border:5px solid #33382e}
+#lobbyGate .skinBody:after{content:"";position:absolute;left:15px;right:15px;top:22px;height:72px;background:repeating-linear-gradient(0deg,#343a30 0 18px,#555640 19px 24px);border:2px solid #292e28}
+#lobbyGate .skinArm{position:absolute;top:112px;width:38px;height:112px;border-radius:18px;background:linear-gradient(90deg,#424638,#8a7b57);border:4px solid #30362d}
+#lobbyGate .skinArm.left{left:15px;transform:rotate(9deg)}
+#lobbyGate .skinArm.right{right:15px;transform:rotate(-9deg)}
+#lobbyGate .skinLeg{position:absolute;top:211px;width:51px;height:70px;background:linear-gradient(90deg,#3b4033,#777052);border:4px solid #30362d;border-radius:8px}
+#lobbyGate .skinLeg.left{left:48px}
+#lobbyGate .skinLeg.right{right:48px}
+#lobbyGate .skinInfo{display:flex;flex-direction:column;gap:7px;text-align:center;padding:8px}
+#lobbyGate .skinInfo strong{font-size:18px;letter-spacing:2px;color:#f0e5d0}
+#lobbyGate .lobbyBottom{position:absolute;left:5%;bottom:6%;z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+#lobbyGate .startMission{width:min(330px,80vw);padding:19px 24px;text-align:left;font-size:15px;letter-spacing:2px;box-shadow:0 8px 25px #0008}
+#lobbyGate .startMission span{float:right}
+#lobbyGate .lobbyPlayer{margin:0;color:#d1d1c5;font-size:12px}
+#lobbyGate #authMessage{position:absolute;right:4%;top:100px;z-index:4;max-width:420px}
+#lobbyGate .lobbyFooter{position:absolute;right:4%;bottom:5%;font-size:9px;letter-spacing:2px;color:#858d84;z-index:2}
+@media(max-width:700px){
+ #lobbyGate .lobbyBrand{top:4%;left:5%}
+ #lobbyGate .lobby h1{font-size:30px;letter-spacing:3px}
+ #lobbyGate .lobbyLead{font-size:10px;letter-spacing:3px}
+ #lobbyGate .lobbyStatus{top:19%;font-size:9px;padding:7px}
+ #lobbyGate .accountDetails{top:4%;right:4%}
+ #lobbyGate .accountDetails summary{font-size:9px;padding:10px}
+ #lobbyGate .lobbyCenter{top:53%;width:92vw;grid-template-columns:1fr 1.1fr;gap:9px}
+ #lobbyGate .teamPanel,#lobbyGate .missionPanel{padding:12px 7px;gap:6px}
+ #lobbyGate .teamPanel strong{font-size:25px}
+ #lobbyGate .teamPanel strong i{font-size:10px;margin:0 3px}
+ #lobbyGate .teamPanel span,#lobbyGate .missionPanel span{font-size:8px}
+ #lobbyGate .missionPanel{grid-column:1/3;grid-row:2}
+ #lobbyGate .missionPanel strong{font-size:16px}
+ #lobbyGate .skinPanel{grid-column:2;grid-row:1;min-height:250px;padding:7px}
+ #lobbyGate .skinFigure{transform:scale(.72);transform-origin:bottom center;height:200px;margin-top:-30px}
+ #lobbyGate .skinInfo{padding:0}
+ #lobbyGate .skinInfo strong{font-size:12px}
+ #lobbyGate .skinInfo span{font-size:7px}
+ #lobbyGate .lobbyBottom{left:5%;bottom:4%}
+ #lobbyGate .startMission{width:220px;padding:15px;font-size:12px}
+ #lobbyGate .lobbyFooter{display:none}
+ #lobbyGate .accountDetails[open]{top:65px;right:3%;max-height:80vh;overflow:auto}
+ #lobbyGate .accountDetails .authgrid{grid-template-columns:1fr}
+}
