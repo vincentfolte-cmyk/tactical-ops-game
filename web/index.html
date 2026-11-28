@@ -3,13 +3,26 @@
 <title>TACTICAL OPS – Browser Build</title><link rel="stylesheet" href="style.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js"}}</script></head>
 <body>
-<div id="loginGate" class="gate"><div class="auth">
-<div class="eyebrow">ONLINE TACTICAL COMBAT</div><h1>TACTICAL <span>OPS</span></h1>
-<p>Browser-Spieltest · Konto optional im lokalen Demo-Modus</p>
+<div id="lobbyGate" class="gate"><div class="lobby">
+<div class="eyebrow">ONLINE TACTICAL COMBAT</div>
+<h1>TACTICAL <span>OPS</span></h1>
+<p class="lobbyLead">EINSATZLOBBY</p>
+<div class="lobbyStatus"><span class="statusDot"></span> TRAINING · BEREIT</div>
+<div class="lobbyGrid">
+<div class="lobbyTile"><small>KARTE</small><strong>DESERT BASE</strong><span>Militärischer Außenposten</span></div>
+<div class="lobbyTile"><small>SPIELMODUS</small><strong>DOMINATION</strong><span>Kontrollpunkte A · B · C</span></div>
+<div class="lobbyTile"><small>SPIELER</small><strong>1 / 16</strong><span>Einzelspieler-Test mit Bots</span></div>
+</div>
+<button id="startGameBtn" class="startMission">EINSATZ STARTEN</button>
+<div id="lobbyPlayer" class="lobbyPlayer">Du spielst als Gast. Ein Konto ist optional.</div>
+<details class="accountDetails"><summary>Konto anmelden oder neues Konto erstellen</summary>
 <div class="authgrid">
-<section><h3>Registrieren</h3><input id="regEmail" placeholder="E-Mail" type="email"><input id="regPass" placeholder="Passwort (mind. 10 Zeichen)" type="password"><button id="registerBtn">Bestätigungscode senden</button><input id="code" placeholder="6-stelliger Code"><input id="username" placeholder="Spielername"><button id="verifyBtn">Bestätigen & starten</button></section>
-<section><h3>Anmelden</h3><input id="loginEmail" placeholder="E-Mail" type="email"><input id="loginPass" placeholder="Passwort" type="password"><button id="loginBtn">Anmelden</button><button id="guestBtn" class="secondary">Ohne Konto testen</button></section></div>
-<div id="authMessage"></div><small>Für echte E-Mails und Online-Speicherung muss das Backend auf einem Server mit SMTP eingerichtet sein. Der Gastmodus speichert lokal im Browser.</small></div></div>
+<section><h3>Registrieren</h3><input id="regEmail" placeholder="E-Mail" type="email"><input id="regPass" placeholder="Passwort (mind. 10 Zeichen)" type="password"><button id="registerBtn">Bestätigungscode senden</button><input id="code" placeholder="6-stelliger Code"><input id="username" placeholder="Spielername"><button id="verifyBtn">Bestätigen</button></section>
+<section><h3>Anmelden</h3><input id="loginEmail" placeholder="E-Mail" type="email"><input id="loginPass" placeholder="Passwort" type="password"><button id="loginBtn">Anmelden</button></section>
+</div></details>
+<div id="authMessage"></div>
+<small>Der Spieltest kann ohne Konto gestartet werden. Konten und E-Mail-Bestätigung sind derzeit noch in Einrichtung.</small>
+</div></div>
 <div id="gameUI" class="hidden">
 <header><div class="brand">TACTICAL <b>OPS</b></div><div class="topstats"><span>SEKTOR <b>DESERT BASE</b></span><span>ZEIT <b id="timer">10:00</b></span><span>LEVEL <b id="level">1</b></span></div><button id="pauseBtn">PAUSE [ESC]</button></header>
 <div id="hud"><div class="leftHud"><div class="hudbox">VITALS <strong id="health">100</strong><div class="meter"><i id="healthbar"></i></div></div><div class="hudbox">SYRINGES <strong id="syringes">5</strong></div><div class="hudbox">LIVES <strong id="lives">5</strong></div></div>
