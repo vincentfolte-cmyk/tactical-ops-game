@@ -44,7 +44,7 @@ function zone(name,x,z){let g=new THREE.Group();let ring=new THREE.Mesh(new THRE
 function addPart(parent,geometry,mat,x,y,z,rx=0,ry=0,rz=0){const m=new THREE.Mesh(geometry,mat);m.position.set(x,y,z);m.rotation.set(rx,ry,rz);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
 function buildPlayer(){
  player=new THREE.Group();
- const playerVisual=new THREE.Group();playerVisual.position.x=-.3;player.add(playerVisual);
+ const playerVisual=new THREE.Group();playerVisual.position.x=.6;player.add(playerVisual);
  const cloth=material(0x8b8064),darkCloth=material(0x5d5948),web=material(0x383a34),armor=material(0x4b4b40),metal=material(0x252a29,.48),rubber=material(0x242622),skin=material(0x252724);
  // torso, covered neck and head
  addPart(playerVisual,new THREE.CapsuleGeometry(.39,.78,7,12),cloth,0,1.12,0);
