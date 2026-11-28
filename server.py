@@ -50,11 +50,12 @@ def send_code(email, code):
     host=os.getenv("SMTP_HOST")
     if not host:
         print(f"[DEV ONLY] Verification code for {email}: {code}")
-        return
+        return False
     msg=EmailMessage(); msg["Subject"]="Dein Bestätigungscode"; msg["From"]=os.getenv("SMTP_FROM"); msg["To"]=email
     msg.set_content(f"Dein Bestätigungscode lautet: {code}\\nEr ist 10 Minuten gültig.")
-    with smtplib.SMTP(host,int(os.getenv("SMTP_PORT","587"))) as s:
-        s.starttls(); s.login(os.getenv("SMTP_USER"),os.getenv("SMTP_PASSWORD")); s.send_message(msg)
+    with smtplib.SMTP(host,int(os.getenv("SMTP_PORT","587"))) as smtp:
+        smtp.starttls(); smtp.login(os.getenv("SMTP_USER"),os.getenv("SMTP_PASSWORD")); smtp.send_message(msg)
+    return True
 
 class Register(BaseModel):
     email: EmailStr
@@ -80,9 +81,11 @@ def register(x:Register):
     c.execute("INSERT INTO users(email,password_hash,code_hash,code_expires,created_at) VALUES(?,?,?,?,?)",
       (x.email.lower(),hash_password(x.password),hashlib.sha256(code.encode()).hexdigest(),int(time.time())+CODE_TTL,datetime.now(timezone.utc).isoformat()))
     c.commit(); c.close()
-    try: send_code(x.email,code)
+    try: delivered=send_code(x.email,code)
     except Exception: raise HTTPException(500,"E-Mail konnte nicht gesendet werden. SMTP-Einstellungen prüfen.")
-    return {"ok":True,"message":"Bestätigungscode gesendet. Er ist 10 Minuten gültig."}
+    if not delivered:
+        return {"ok":True,"message":"E-Mail-Versand ist auf dem Server noch nicht eingerichtet. Es wurde keine E-Mail gesendet."}
+    return {"ok":True,"message":"Bestätigungscode wurde gesendet. Er ist 10 Minuten gültig."}
 
 @app.post("/api/verify")
 def verify(x:Verify):
