@@ -140,4 +140,4 @@ $('verifyBtn').onclick=async()=>{try{let d=await api('/verify','POST',{email:$('
 $('loginBtn').onclick=async()=>{try{let d=await api('/login','POST',{email:$('loginEmail').value,password:$('loginPass').value});safeStorageSet('tac_token',d.token);setLobbyPlayer(d.username);$('authMessage').textContent='Erfolgreich angemeldet. Du bist in der Lobby.'}catch(e){$('authMessage').textContent=e.message}};
 $('pauseBtn').onclick=togglePause;$('resumeBtn').onclick=togglePause;
 const savedToken=safeStorageGet('tac_token');if(savedToken)api('/me').then(d=>setLobbyPlayer(d.username)).catch(()=>{try{localStorage.removeItem('tac_token')}catch(e){}});
-try{init()}catch(e){gameInitialized=false;console.error('3D-Vorschau konnte nicht geladen werden:',e);$('authMessage').textContent='3D-Vorschau konnte nicht geladen werden: '+(e.message||e)+'. Bitte Browser aktualisieren.'}
+try{init();window.__tacGameReady=true}catch(e){gameInitialized=false;window.__tacGameReady=false;console.error('3D-Vorschau konnte nicht geladen werden:',e);$('authMessage').textContent='3D-Vorschau konnte nicht geladen werden: '+(e.message||e)+'. Beim Start wird der Trainingsmodus als Ersatz geladen.'}
