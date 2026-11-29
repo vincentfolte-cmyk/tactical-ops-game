@@ -133,3 +133,9 @@ html,body{width:100%;height:100%;min-height:100%;margin:0}
 #lobbyGate .startMission{position:relative!important;z-index:101!important;pointer-events:auto!important;cursor:pointer!important}
 #lobbyGate .accountDetails{z-index:110!important;pointer-events:auto!important}
 #lobbyGate #authMessage{z-index:120!important}
+
+/* Final lobby click-layer fix */
+#lobbyGate{z-index:2000!important;pointer-events:auto!important}
+#lobbyGate .lobby{position:static!important;overflow:visible!important}
+#lobbyGate .lobbyBottom{position:fixed!important;left:5%!important;bottom:6%!important;z-index:2100!important;pointer-events:auto!important}
+#lobbyGate #startGameBtn{position:relative!important;z-index:2101!important;pointer-events:auto!important;touch-action:manipulation!important}
