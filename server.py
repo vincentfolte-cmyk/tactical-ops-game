@@ -54,7 +54,7 @@ def send_code(email, code):
         if not sender:
             raise RuntimeError("EMAIL_FROM fehlt. Bitte einen bestätigten Absender konfigurieren.")
         import urllib.request
-        payload=json.dumps({"from": sender, "to": [email], "subject": "Dein Tactical Ops Bestätigungscode", "text": f"Dein Bestätigungscode lautet: {code}\\nEr ist 10 Minuten gültig."}).encode("utf-8")
+        payload=json.dumps({"from": sender, "to": [email], "subject": "Dein Tactical Ops Bestätigungscode", "text": f"Dein Bestätigungscode lautet: {code}\nEr ist 10 Minuten gültig."}).encode("utf-8")
         req=urllib.request.Request("https://api.resend.com/emails", data=payload, headers={"Authorization": f"Bearer {resend_key}", "Content-Type": "application/json"}, method="POST")
         with urllib.request.urlopen(req, timeout=15) as response:
             if response.status not in (200, 201, 202):
@@ -69,7 +69,7 @@ def send_code(email, code):
     if not sender or not user or not password:
         raise RuntimeError("SMTP_FROM/EMAIL_FROM, SMTP_USER oder SMTP_PASSWORD fehlt.")
     msg=EmailMessage(); msg["Subject"]="Dein Tactical Ops Bestätigungscode"; msg["From"]=sender; msg["To"]=email
-    msg.set_content(f"Dein Bestätigungscode lautet: {code}\\nEr ist 10 Minuten gültig.")
+    msg.set_content(f"Dein Bestätigungscode lautet: {code}\nEr ist 10 Minuten gültig.")
     with smtplib.SMTP(host,int(os.getenv("SMTP_PORT","587")),timeout=15) as smtp:
         smtp.starttls(); smtp.login(user,password); smtp.send_message(msg)
     return True
