@@ -2,8 +2,10 @@
   const button=document.getElementById('startGameBtn');
   if(!button)return;
   let running=false;
-  button.addEventListener('click',()=>{
-    if(window.__tacGameReady||running)return;
+  document.addEventListener('click',(event)=>{
+    if(event.target!==button&&!button.contains(event.target))return;
+    event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();
+    if(running)return;
     running=true;
     const lobby=document.getElementById('lobbyGate');
     if(lobby)lobby.classList.add('hidden');
@@ -41,5 +43,5 @@
       requestAnimationFrame(frame)
     }
     requestAnimationFrame(frame);
-  });
+  },true);
 })();
