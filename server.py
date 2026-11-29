@@ -47,16 +47,32 @@ def user_from_token(auth):
     except Exception: raise HTTPException(401,"Sitzung ungültig oder abgelaufen.")
 
 def send_code(email, code):
+    # Resend is the simplest hosted option; SMTP remains supported as fallback.
+    resend_key=os.getenv("RESEND_API_KEY")
+    sender=os.getenv("EMAIL_FROM") or os.getenv("SMTP_FROM")
+    if resend_key:
+        if not sender:
+            raise RuntimeError("EMAIL_FROM fehlt. Bitte einen bestätigten Absender konfigurieren.")
+        import urllib.request
+        payload=json.dumps({"from": sender, "to": [email], "subject": "Dein Tactical Ops Bestätigungscode", "text": f"Dein Bestätigungscode lautet: {code}\\nEr ist 10 Minuten gültig."}).encode("utf-8")
+        req=urllib.request.Request("https://api.resend.com/emails", data=payload, headers={"Authorization": f"Bearer {resend_key}", "Content-Type": "application/json"}, method="POST")
+        with urllib.request.urlopen(req, timeout=15) as response:
+            if response.status not in (200, 201, 202):
+                raise RuntimeError(f"E-Mail-Anbieter meldet HTTP {response.status}")
+        return True
     host=os.getenv("SMTP_HOST")
     if not host:
-        print(f"[DEV ONLY] Verification code for {email}: {code}")
+        print("[EMAIL] Kein Maildienst konfiguriert; Bestätigungscode wurde nicht versendet.")
         return False
-    msg=EmailMessage(); msg["Subject"]="Dein Bestätigungscode"; msg["From"]=os.getenv("SMTP_FROM"); msg["To"]=email
+    user=os.getenv("SMTP_USER")
+    password=os.getenv("SMTP_PASSWORD")
+    if not sender or not user or not password:
+        raise RuntimeError("SMTP_FROM/EMAIL_FROM, SMTP_USER oder SMTP_PASSWORD fehlt.")
+    msg=EmailMessage(); msg["Subject"]="Dein Tactical Ops Bestätigungscode"; msg["From"]=sender; msg["To"]=email
     msg.set_content(f"Dein Bestätigungscode lautet: {code}\\nEr ist 10 Minuten gültig.")
-    with smtplib.SMTP(host,int(os.getenv("SMTP_PORT","587"))) as smtp:
-        smtp.starttls(); smtp.login(os.getenv("SMTP_USER"),os.getenv("SMTP_PASSWORD")); smtp.send_message(msg)
+    with smtplib.SMTP(host,int(os.getenv("SMTP_PORT","587")),timeout=15) as smtp:
+        smtp.starttls(); smtp.login(user,password); smtp.send_message(msg)
     return True
-
 class Register(BaseModel):
     email: EmailStr
     password: str = Field(min_length=10, max_length=128)
@@ -78,13 +94,19 @@ def register(x:Register):
     if c.execute("SELECT id FROM users WHERE email=?",(x.email.lower(),)).fetchone():
         c.close(); raise HTTPException(409,"Diese E-Mail ist bereits registriert.")
     code=f"{secrets.randbelow(1000000):06d}"
-    c.execute("INSERT INTO users(email,password_hash,code_hash,code_expires,created_at) VALUES(?,?,?,?,?)",
+    cur=c.execute("INSERT INTO users(email,password_hash,code_hash,code_expires,created_at) VALUES(?,?,?,?,?)",
       (x.email.lower(),hash_password(x.password),hashlib.sha256(code.encode()).hexdigest(),int(time.time())+CODE_TTL,datetime.now(timezone.utc).isoformat()))
+    user_id=cur.lastrowid
     c.commit(); c.close()
-    try: delivered=send_code(x.email,code)
-    except Exception: raise HTTPException(500,"E-Mail konnte nicht gesendet werden. SMTP-Einstellungen prüfen.")
+    try:
+        delivered=send_code(x.email,code)
+    except Exception as e:
+        c=db(); c.execute("DELETE FROM users WHERE id=? AND verified=0",(user_id,)); c.commit(); c.close()
+        print(f"[EMAIL ERROR] {type(e).__name__}: {e}")
+        raise HTTPException(502,"E-Mail konnte nicht versendet werden. Bitte Maildienst und Absender auf Render prüfen.")
     if not delivered:
-        return {"ok":True,"message":"E-Mail-Versand ist auf dem Server noch nicht eingerichtet. Es wurde keine E-Mail gesendet."}
+        c=db(); c.execute("DELETE FROM users WHERE id=? AND verified=0",(user_id,)); c.commit(); c.close()
+        return {"ok":False,"message":"Es wurde KEINE E-Mail gesendet. Auf Render fehlt noch die Konfiguration von RESEND_API_KEY und EMAIL_FROM (oder SMTP)." }
     return {"ok":True,"message":"Bestätigungscode wurde gesendet. Er ist 10 Minuten gültig."}
 
 @app.post("/api/verify")
